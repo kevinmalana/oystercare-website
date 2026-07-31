@@ -1,24 +1,35 @@
 @import "tailwindcss";
 
 @theme {
-  --color-rose-50: #fff1f2;
-  --color-rose-100: #ffe4e6;
-  --color-rose-200: #fecdd3;
-  --color-rose-300: #fda4af;
-  --color-rose-400: #fb7185;
-  --color-rose-500: #f43f5e;
-  --color-rose-600: #e11d48;
-  --color-rose-700: #be123c;
-  --color-rose-800: #9f1239;
-  --color-rose-900: #881337;
-  --color-teal-500: #14b8a6;
-  --color-teal-600: #0d9488;
-  --color-ink-900: #0f172a;
-  --color-ink-700: #334155;
-  --color-ink-500: #64748b;
-  --color-ink-300: #cbd5e1;
-  --color-ink-100: #f1f5f9;
+  /* Oyster Care palette — grounded, warm, mission-led */
+  --color-ink-900: #1a2e2c;       /* deep charcoal-teal, primary text */
+  --color-ink-700: #3d5551;       /* secondary text */
+  --color-ink-500: #6b7f7c;       /* tertiary text */
+  --color-ink-300: #b8c4c2;       /* hairlines */
+  --color-ink-100: #ecf0ee;       /* soft backgrounds */
+  --color-ink-50:  #f7f9f8;       /* page bg */
+
+  --color-teal-900: #0e3a3a;      /* deep ocean */
+  --color-teal-800: #134d4a;
+  --color-teal-700: #1a6561;
+  --color-teal-600: #1f7a76;      /* primary brand */
+  --color-teal-500: #2a918b;
+  --color-teal-300: #7fb8b5;
+
+  --color-sand-50:  #faf6ee;      /* warm cream */
+  --color-sand-100: #f3ebd9;
+  --color-sand-200: #e8d8b8;
+  --color-sand-300: #d8bf8a;
+  --color-sand-500: #a87f3f;
+  --color-sand-700: #6e5328;
+
+  --color-ochre-500: #c87b3a;    /* warm accent for highlights */
+  --color-ochre-600: #a86229;
+
+  --color-leaf-500: #4a7a3e;      /* subtle growth / nature accent */
+
   --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
 }
 
 html {
@@ -26,8 +37,21 @@ html {
 }
 
 body {
-  background: #ffffff;
-  color: #0f172a;
+  background: var(--color-ink-50);
+  color: var(--color-ink-900);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+.font-display {
+  font-family: var(--font-serif);
+  letter-spacing: -0.01em;
+}
+
+/* Subtle paper-grain texture for hero (very light) */
+.bg-grain {
+  background-image:
+    radial-gradient(circle at 25% 30%, rgba(31, 122, 118, 0.06) 0%, transparent 40%),
+    radial-gradient(circle at 75% 70%, rgba(200, 123, 58, 0.05) 0%, transparent 45%);
 }

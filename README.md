@@ -1,77 +1,42 @@
-# SapioOS Website
+# Oyster Care Website
 
-Marketing website + waitlist for [SapioOS](https://sapioos.com.au) — a CRM-led operating system for Australian NDIS providers.
+Marketing site for [Oyster Care](https://oystercare.org.au) — a registered NDIS provider and registered charity supporting people with disability across Western Sydney, Central West NSW, and regional communities.
 
 ## Stack
 
 - **Framework:** Next.js 16 (App Router) + TypeScript
-- **Styling:** Tailwind CSS v4
-- **Database:** Supabase (Postgres) — `waitlist_signups` table
-- **Email:** Resend (waitlist confirmation + internal notifications)
+- **Styling:** Tailwind CSS v4 (custom palette: deep teal + warm sand + charcoal)
 - **Hosting:** Vercel
-
-## Local development
-
-```bash
-npm install
-cp .env.example .env.local  # then fill in values
-npm run dev
-```
 
 ## Pages
 
 | Route | Purpose |
 |-------|---------|
-| `/` | Hero, problem, product features, positioning, waitlist |
-| `/product` | Five-layer product deep-dive |
-| `/why-sapio` | Honest comparison vs Lumary, ShiftCare, Brevity, etc. |
-| `/pricing` | Tier preview + NFP note |
-| `/security` | Data residency, RLS, audit log, consent versioning |
-| `/about` | Why we built SapioOS |
-| `/contact` | Contact form |
+| `/` | Mission-led landing — "We don't just deliver services. We build futures." |
+| `/about` | Two-org story (Pty Ltd + Foundation), Acknowledgement of Country |
+| `/services` | NDIS supports + Foundation programs (IWYHS, community, Closing the Gap) |
+| `/impact` | Stats and the people behind them |
+| `/careers` | "Discover your calling" + open roles |
+| `/contact` | Audience-specific entry points + regional offices |
 | `/legal/privacy` | Privacy policy |
 | `/legal/terms` | Terms of service |
 
-## API routes
+## Design choices
 
-- `POST /api/waitlist` — saves to Supabase + sends confirmation + internal notification
-- `POST /api/contact` — sends email via Resend
+- **No data collection.** No forms, no analytics, no cookies, no tracking pixels. Just `mailto:` links so people can reach us.
+- **Warm, grounded palette.** Deep teal + warm sand + charcoal. Serif display headlines. No generic SaaS blue.
+- **Mission-led copy.** Voice drawn from oystercare.org.au: person-centred, Closing the Gap, with you not just for you, build futures.
+- **Two organisations, one site.** Pty Ltd (NDIS provider) + Foundation (charity) presented together.
+- **Acknowledgement of Country** in the footer and the About page.
 
-## Database setup
+## Local development
 
-Create a Supabase project (AU region recommended), then in SQL Editor:
-
-```sql
-create table public.waitlist_signups (
-  id uuid primary key default gen_random_uuid(),
-  created_at timestamptz not null default now(),
-  email text not null unique,
-  name text,
-  org text,
-  role text,
-  provider_size text,
-  current_software text,
-  biggest_pain text,
-  source text default 'website',
-  contacted_at timestamptz
-);
-
-create index waitlist_signups_created_at_idx on public.waitlist_signups (created_at desc);
-
-alter table public.waitlist_signups enable row level security;
--- No public read/write policies — only the service role key can access this table from the API.
+```bash
+npm install
+npm run dev
 ```
 
-## Environment variables
-
-```
-NEXT_PUBLIC_SUPABASE_URL=
-NEXT_PUBLIC_SUPABASE_ANON_KEY=
-SUPABASE_SERVICE_ROLE_KEY=
-RESEND_API_KEY=
-WAITLIST_FROM_EMAIL=hello@sapioos.com.au
-WAITLIST_NOTIFY_EMAIL=kevinmalana@gmail.com
-```
+No env vars required.
 
 ## Deploy
 

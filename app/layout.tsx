@@ -4,34 +4,36 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://sapioos.com.au"),
+  metadataBase: new URL("https://oystercare.org.au"),
   title: {
-    default: "SapioOS — The CRM NDIS providers actually want to use",
-    template: "%s | SapioOS",
+    default: "Oyster Care — Person-centred NDIS support across NSW",
+    template: "%s | Oyster Care",
   },
   description:
-    "SapioOS is a CRM-led operating system for Australian NDIS providers. Manage referrals, intake, onboarding, and participant relationships before admin becomes chaos.",
+    "Oyster Care is a registered NDIS provider and registered charity supporting people with disability across Western Sydney, Central West NSW, and regional communities. We work with you, not just for you.",
   keywords: [
-    "NDIS CRM",
-    "NDIS software Australia",
-    "NDIS provider software",
-    "NDIS referral management",
-    "NDIS intake",
-    "NDIS onboarding",
+    "NDIS provider Western Sydney",
+    "NDIS provider Central West NSW",
+    "disability support NSW",
+    "First Nations NDIS",
+    "Closing the Gap",
+    "IWYHS",
+    "Oyster Care Foundation",
+    "person-centred disability support",
   ],
   openGraph: {
     type: "website",
-    url: "https://sapioos.com.au",
-    siteName: "SapioOS",
-    title: "SapioOS — The CRM NDIS providers actually want to use",
+    url: "https://oystercare.org.au",
+    siteName: "Oyster Care",
+    title: "Oyster Care — Person-centred NDIS support across NSW",
     description:
-      "CRM-led NDIS operating system. Referrals, intake, onboarding, relationships, and risk intelligence for Australian providers.",
+      "Registered NDIS provider and charity supporting people with disability across Western Sydney, Central West NSW, and regional communities.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "SapioOS — The CRM NDIS providers actually want to use",
+    title: "Oyster Care — Person-centred NDIS support across NSW",
     description:
-      "CRM-led NDIS operating system. Referrals, intake, onboarding, relationships, and risk intelligence for Australian providers.",
+      "Registered NDIS provider and charity supporting people with disability across NSW.",
   },
   robots: { index: true, follow: true },
 };

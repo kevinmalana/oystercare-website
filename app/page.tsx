@@ -1,230 +1,217 @@
 import Link from "next/link";
-import { WaitlistForm } from "@/components/WaitlistForm";
 
 export const metadata = {
-  title: "SapioOS — The CRM NDIS providers actually want to use",
+  title: "Oyster Care — Person-centred NDIS support across NSW",
 };
 
-const problems = [
-  {
-    title: "Referrals fall through the cracks",
-    desc: "Email chains, spreadsheets, missed calls. By the time a referral gets to intake, the family has already moved on.",
-  },
-  {
-    title: "Onboarding drags for weeks",
-    desc: "Documents, consents, service agreements, intake forms — none of it tracked in one place. Nobody knows what's actually blocking commencement.",
-  },
-  {
-    title: "Relationships live in inboxes",
-    desc: "Plan managers, support coordinators, families, guardians — context is scattered across staff members' email and memory.",
-  },
-  {
-    title: "Compliance is reactive, not proactive",
-    desc: "Expiries and missing items surface during an audit, not before. Risk is invisible until it's a problem.",
-  },
-];
-
-const features = [
-  {
-    title: "Referral pipeline",
-    desc: "Capture from web, email, phone, or manual entry. Source tracking. Stages from enquiry to active. Conversion analytics.",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3 7.5L12 3l9 4.5M3 7.5v9L12 21l9-4.5v-9M3 7.5L12 12m0 0l9-4.5M12 12v9" />
-      </svg>
-    ),
-  },
-  {
-    title: "Intake & onboarding",
-    desc: "Task lists with owners and due dates. Document and consent collection. Blocker surfacing before service commencement.",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h7l5 5v11a2 2 0 01-2 2z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Relationships & timeline",
-    desc: "Every participant, family member, support coordinator, and plan manager mapped. One timeline for every call, note, and task.",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Capacity & matching",
-    desc: "Vacancy management. Worker skill and availability matching. Waitlist ranking. Serviceability by location and risk profile.",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z" />
-      </svg>
-    ),
-  },
-  {
-    title: "Budget & risk intelligence",
-    desc: "Funding line visibility. Forecast under- and overspend. Service continuity risk alerts. Claim blockers surfaced early.",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z" />
-      </svg>
-    ),
-  },
-  {
-    title: "What needs attention now",
-    desc: "One dashboard. Stalled intakes, expiring docs, missing consents, unfilled services, claims not ready. No more digging.",
-    icon: (
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" d="M14.857 17.082a23.848 23.848 0 005.454-1.31A8.967 8.967 0 0118 9.75v-.7V9A6 6 0 006 9v.75a8.967 8.967 0 01-2.312 6.022c1.733.64 3.56 1.085 5.455 1.31m5.714 0a24.255 24.255 0 01-5.714 0m5.714 0a3 3 0 11-5.714 0" />
-      </svg>
-    ),
-  },
+const regions = [
+  { name: "Western Sydney", detail: "Our home base. Deep roots in the communities we serve." },
+  { name: "Central West NSW", detail: "Bathurst, Orange, Dubbo and surrounds. Regional presence, real relationships." },
+  { name: "Regional NSW", detail: "20,000+ connections to First Nations communities across the region." },
 ];
 
 const pillars = [
-  { label: "Multi-tenant", detail: "Strict org isolation at the DB level" },
-  { label: "AU data residency", detail: "Hosted in Australia, stays in Australia" },
-  { label: "NDIS-aware", detail: "Practice Standards, PRODA, worker screening" },
-  { label: "Audit-ready", detail: "Every record action logged, exportable" },
+  {
+    title: "Person-centred, not system-centred",
+    body: "Your plan, your goals, your pace. We design support around the person — not the other way around.",
+  },
+  {
+    title: "With you, not just for you",
+    body: "We co-design every step. Family, kin, community, support coordinators — at the table from day one.",
+  },
+  {
+    title: "Culture is care",
+    body: "First Nations communities aren't a checkbox. Closing the Gap is how we measure our work, not a slogan.",
+  },
+  {
+    title: "Build futures, not just deliver services",
+    body: "We measure success in independence, dignity, and what people can do next — not in shifts logged.",
+  },
+];
+
+const stats = [
+  { value: "300+", label: "Dedicated staff across Australia" },
+  { value: "20,000+", label: "Connections to First Nations communities in regional NSW" },
+  { value: "2", label: "Organisations — Provider + Foundation, working as one" },
+  { value: "1:1", label: "Co-designed plans, every participant" },
 ];
 
 export default function HomePage() {
   return (
     <>
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-rose-50 via-white to-white pt-16 pb-20 lg:pt-24 lg:pb-32">
-        <div className="absolute top-0 left-0 w-full h-1 bg-rose-600" />
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-rose-200/30 rounded-full blur-3xl -z-0" />
+      {/* ── HERO ─────────────────────────────────────────────── */}
+      <section className="relative overflow-hidden bg-sand-50 bg-grain pt-20 pb-24 lg:pt-28 lg:pb-36">
+        {/* subtle line accents */}
+        <div className="absolute top-0 left-0 w-full h-px bg-teal-700/20" />
+
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-100 border border-rose-200 text-rose-700 text-xs font-semibold mb-6">
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-rose-600"></span>
-              </span>
-              Now in private beta · Australian NDIS providers
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-end">
+            <div className="lg:col-span-8">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-teal-700/10 border border-teal-700/20 text-teal-700 text-xs font-semibold mb-8 tracking-wide">
+                <span className="w-1.5 h-1.5 rounded-full bg-ochre-500" />
+                Registered NDIS Provider · Registered Charity · NSW
+              </div>
+
+              <h1 className="font-display text-5xl md:text-6xl lg:text-7xl font-medium text-ink-900 leading-[1.05] mb-8 tracking-tight">
+                We don't just deliver services.
+                <br />
+                <span className="text-teal-700">We build futures.</span>
+              </h1>
+
+              <p className="text-lg md:text-xl text-ink-700 leading-relaxed mb-10 max-w-2xl">
+                Oyster Care is a registered NDIS provider and registered charity supporting people with disability across Western Sydney, Central West NSW, and regional communities. We work <em>with</em> you, not just <em>for</em> you.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-3 mb-12">
+                <Link
+                  href="/contact"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-ink-50 font-semibold bg-teal-700 hover:bg-teal-800 shadow-md transition-all hover:shadow-lg"
+                >
+                  Refer a participant
+                  <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                  </svg>
+                </Link>
+                <Link
+                  href="/services"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-semibold text-ink-900 bg-transparent hover:bg-ink-100 border border-ink-300 transition-colors"
+                >
+                  How we can help
+                </Link>
+              </div>
+
+              <p className="text-sm text-ink-500">
+                Or call us — <a href="tel:1300000000" className="text-teal-700 font-semibold hover:underline">1300 OYSTER</a>
+              </p>
             </div>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink-900 leading-[1.1] mb-6">
-              The CRM NDIS providers <span className="text-rose-600">actually want to use</span>
-            </h1>
-            <p className="text-lg md:text-xl text-ink-700 leading-relaxed mb-8">
-              SapioOS is the front-office for Australian NDIS providers. Manage referrals, intake, onboarding, relationships, and risk — before admin becomes chaos.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 mb-12">
-              <Link href="#waitlist" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg text-white font-semibold bg-rose-600 hover:bg-rose-700 shadow-lg shadow-rose-600/20 transition-all">
-                Join the waitlist
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" /></svg>
-              </Link>
-              <Link href="/product" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-lg font-semibold text-ink-900 bg-white hover:bg-ink-100 border border-ink-300 transition-colors">
-                See the product
-              </Link>
-            </div>
-            <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              {pillars.map((p) => (
-                <div key={p.label} className="text-sm">
-                  <div className="font-semibold text-ink-900">{p.label}</div>
-                  <div className="text-ink-500 text-xs">{p.detail}</div>
-                </div>
-              ))}
+
+            <div className="lg:col-span-4">
+              <div className="rounded-2xl bg-ink-900 text-sand-100 p-7 shadow-xl">
+                <div className="text-[10px] uppercase tracking-[0.2em] text-teal-300 font-semibold mb-3">Heard us lately?</div>
+                <p className="font-display text-2xl leading-snug mb-4">
+                  "Did you hear us on Radio or TV?"
+                </p>
+                <p className="text-ink-300 text-sm leading-relaxed">
+                  Our team has been talking with communities across NSW about disability, the NDIS, and Closing the Gap. Catch the conversations, then come talk to us.
+                </p>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Problem */}
-      <section className="py-20 bg-white">
+      {/* ── STATS BAND ───────────────────────────────────────── */}
+      <section className="bg-ink-900 text-ink-100 py-12 border-y border-ink-700">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <p className="text-sm font-semibold text-rose-600 uppercase tracking-wider mb-2">The problem</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-ink-900 mb-4">
-              NDIS providers drown in admin before service starts
-            </h2>
-            <p className="text-lg text-ink-700">
-              Existing platforms are good at rostering and billing. They're not good at the front-office — the part where a referral becomes a participant, where consent and onboarding actually get done, and where risk gets seen early.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {problems.map((p) => (
-              <div key={p.title} className="p-6 rounded-xl border border-ink-100 bg-ink-100/40">
-                <h3 className="font-bold text-ink-900 mb-2">{p.title}</h3>
-                <p className="text-ink-700 text-sm leading-relaxed">{p.desc}</p>
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+            {stats.map((s) => (
+              <div key={s.label}>
+                <div className="font-display text-4xl md:text-5xl text-sand-200 mb-2">{s.value}</div>
+                <div className="text-sm text-ink-300 leading-snug">{s.label}</div>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Features */}
-      <section className="py-20 bg-gradient-to-b from-white to-rose-50/30">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="max-w-2xl mb-12">
-            <p className="text-sm font-semibold text-rose-600 uppercase tracking-wider mb-2">The product</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-ink-900 mb-4">
-              One operating layer for the front-office
-            </h2>
-            <p className="text-lg text-ink-700">
-              SapioOS is built around the workflows that actually drive conversion, retention, and audit readiness — not the workflows your software vendor thought were table stakes.
-            </p>
-          </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {features.map((f) => (
-              <div key={f.title} className="p-6 rounded-xl bg-white border border-ink-100 hover:border-rose-200 hover:shadow-lg hover:shadow-rose-600/5 transition-all">
-                <div className="w-11 h-11 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center mb-4">
-                  {f.icon}
-                </div>
-                <h3 className="font-bold text-ink-900 mb-2">{f.title}</h3>
-                <p className="text-ink-700 text-sm leading-relaxed">{f.desc}</p>
-              </div>
-            ))}
-          </div>
-          <div className="mt-10">
-            <Link href="/product" className="inline-flex items-center gap-2 font-semibold text-rose-600 hover:text-rose-700">
-              Read the full product breakdown
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" /></svg>
-            </Link>
-          </div>
-        </div>
-      </section>
-
-      {/* Positioning */}
-      <section className="py-20 bg-ink-900 text-ink-100">
-        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-          <p className="text-sm font-semibold text-rose-400 uppercase tracking-wider mb-3">Positioning</p>
-          <h2 className="text-3xl md:text-4xl font-bold mb-6">
-            We're not another all-in-one NDIS platform.
+      {/* ── INTRO / MISSION ──────────────────────────────────── */}
+      <section className="py-24 lg:py-32 bg-ink-50">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <p className="text-sm font-semibold text-teal-700 uppercase tracking-[0.2em] mb-4">Our approach</p>
+          <h2 className="font-display text-4xl md:text-5xl font-medium text-ink-900 leading-tight mb-10">
+            Looking for an NDIS provider that truly understands your journey?
           </h2>
-          <p className="text-lg text-ink-300 leading-relaxed mb-10">
-            We're the CRM-led layer that owns referrals, intake, relationships, and risk intelligence. We integrate with the rest of your stack — rostering, billing, claiming — instead of forcing a rip-and-replace.
-          </p>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-left">
-            <div className="p-5 rounded-xl bg-ink-700/40 border border-ink-700">
-              <div className="text-rose-400 font-bold text-2xl mb-2">CRM-first</div>
-              <div className="text-ink-300 text-sm">Designed around relationships, not rosters.</div>
-            </div>
-            <div className="p-5 rounded-xl bg-ink-700/40 border border-ink-700">
-              <div className="text-rose-400 font-bold text-2xl mb-2">Integrate, don't replace</div>
-              <div className="text-ink-300 text-sm">Plays well with Xero, PRODA, and your existing rostering tool.</div>
-            </div>
-            <div className="p-5 rounded-xl bg-ink-700/40 border border-ink-700">
-              <div className="text-rose-400 font-bold text-2xl mb-2">Outcomes, not features</div>
-              <div className="text-ink-300 text-sm">Faster intake, higher conversion, fewer audit surprises.</div>
-            </div>
+          <div className="prose prose-lg max-w-none text-ink-700 leading-relaxed space-y-6">
+            <p>
+              At Oyster Care, we go beyond providing services — we provide empowerment, dignity, and real outcomes tailored to you. We are deeply rooted in advocacy and disability awareness, working closely with regional communities and First Nations groups to co-design NDIS supports that spark independence and inclusion.
+            </p>
+            <p>
+              We don't just deliver services. We build futures. With a diverse and highly trained team of over 300 staff, our holistic support covers mental, physical, and emotional wellbeing — because care that only addresses part of a person isn't care at all.
+            </p>
           </div>
         </div>
       </section>
 
-      {/* Waitlist */}
-      <section id="waitlist" className="py-20 bg-white">
-        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="text-center mb-10">
-            <p className="text-sm font-semibold text-rose-600 uppercase tracking-wider mb-2">Get early access</p>
-            <h2 className="text-3xl md:text-4xl font-bold text-ink-900 mb-4">Join the waitlist</h2>
-            <p className="text-lg text-ink-700">
-              We're onboarding a small number of Australian NDIS providers for our private beta. Tell us about your team and we'll be in touch.
-            </p>
+      {/* ── PILLARS ──────────────────────────────────────────── */}
+      <section className="py-20 bg-sand-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-10">
+            {pillars.map((p, i) => (
+              <div key={p.title} className="flex gap-6">
+                <div className="flex-shrink-0">
+                  <div className="font-display text-3xl text-teal-700/40">{String(i + 1).padStart(2, "0")}</div>
+                </div>
+                <div>
+                  <h3 className="font-display text-2xl font-medium text-ink-900 mb-3">{p.title}</h3>
+                  <p className="text-ink-700 leading-relaxed">{p.body}</p>
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="p-6 md:p-8 rounded-2xl border border-ink-100 bg-ink-100/30">
-            <WaitlistForm />
+        </div>
+      </section>
+
+      {/* ── REGIONS ──────────────────────────────────────────── */}
+      <section className="py-24 bg-ink-50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="mb-12">
+            <p className="text-sm font-semibold text-teal-700 uppercase tracking-[0.2em] mb-4">Where we work</p>
+            <h2 className="font-display text-4xl md:text-5xl font-medium text-ink-900 max-w-2xl">
+              Three regions. One mission.
+            </h2>
+          </div>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {regions.map((r) => (
+              <div key={r.name} className="p-8 bg-white border border-ink-100 rounded-2xl">
+                <div className="w-12 h-12 rounded-full bg-teal-700/10 flex items-center justify-center mb-5">
+                  <svg className="w-6 h-6 text-teal-700" fill="none" stroke="currentColor" strokeWidth="1.5" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
+                  </svg>
+                </div>
+                <h3 className="font-display text-xl font-medium text-ink-900 mb-2">{r.name}</h3>
+                <p className="text-ink-700 text-sm leading-relaxed">{r.detail}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── PULL QUOTE ───────────────────────────────────────── */}
+      <section className="py-24 bg-teal-800 text-ink-100">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <svg className="w-12 h-12 mx-auto mb-6 text-sand-200/60" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z" />
+          </svg>
+          <p className="font-display text-3xl md:text-4xl leading-snug mb-8">
+            "We work with you, not just for you — creating a collaborative path to independence and success."
+          </p>
+          <p className="text-teal-200 text-sm uppercase tracking-[0.2em]">The Oyster Care promise</p>
+        </div>
+      </section>
+
+      {/* ── CTA ──────────────────────────────────────────────── */}
+      <section className="py-24 bg-ink-50">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+          <h2 className="font-display text-4xl md:text-5xl font-medium text-ink-900 mb-6">
+            Start a conversation.
+          </h2>
+          <p className="text-lg text-ink-700 mb-10 leading-relaxed">
+            Whether you're a participant, a family member, a support coordinator, or a community organisation — we'd love to hear from you.
+          </p>
+          <div className="flex flex-col sm:flex-row gap-3 justify-center">
+            <Link
+              href="/contact"
+              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full text-ink-50 font-semibold bg-teal-700 hover:bg-teal-800 shadow-md transition-all"
+            >
+              Get in touch
+            </Link>
+            <Link
+              href="/careers"
+              className="inline-flex items-center justify-center gap-2 px-7 py-4 rounded-full font-semibold text-ink-900 bg-transparent hover:bg-ink-100 border border-ink-300 transition-colors"
+            >
+              Join the team
+            </Link>
           </div>
         </div>
       </section>

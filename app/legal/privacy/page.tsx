@@ -12,36 +12,34 @@ export default function PrivacyPage() {
 
       <h2>Who we are</h2>
       <p>
-        SapioOS ("we", "us", "our") operates the website at sapioos.com.au. We are an Australian business providing CRM and operations software for NDIS providers. Our ABN will be listed on this page once registered.
+        Oyster Care operates this website and the related services of Oyster Care Pty Ltd (registered NDIS provider) and the Oyster Care Foundation (registered charity). ABN to be listed on this page once registered.
       </p>
 
-      <h2>What we collect</h2>
-      <ul>
-        <li><strong>Waitlist signups:</strong> email address and any information you voluntarily provide (name, organisation, role, provider size, current software, biggest pain).</li>
-        <li><strong>Contact form:</strong> name, email, organisation, and message.</li>
-        <li><strong>Analytics:</strong> anonymous page views and referrers via standard analytics tooling.</li>
-      </ul>
-
-      <h2>How we use it</h2>
-      <p>To respond to your enquiry, notify you when SapioOS is ready for early access, and improve our website. We do not sell your data.</p>
-
-      <h2>Storage</h2>
+      <h2>What we collect on this website</h2>
       <p>
-        Waitlist and contact form data is stored in Supabase (hosted in Australia). Emails are sent via Resend. We retain waitlist data until you ask us to delete it or until 24 months after your last interaction.
+        This is a marketing website. We do not run analytics trackers, advertising pixels, or data-collection forms. If you email us, we receive whatever you choose to send us, plus standard email metadata.
       </p>
 
-      <h2>Your rights</h2>
+      <h2>NDIS participant information</h2>
       <p>
-        Australian Privacy Principles apply. You can request access, correction, or deletion of your data at any time by emailing <a href="mailto:hello@sapioos.com.au">hello@sapioos.com.au</a>.
+        NDIS participant data is collected only through secure operational systems, never through this website. Our operational systems follow the NDIS Practice Standards and the Australian Privacy Principles. Contact us for a copy of our full participant privacy collection notice.
+      </p>
+
+      <h2>Hosting</h2>
+      <p>
+        This site is hosted on Vercel. Vercel may collect standard server logs (IP address, user agent, request path). Refer to Vercel's privacy policy for details.
       </p>
 
       <h2>Cookies</h2>
+      <p>We do not set non-essential cookies. No advertising or analytics cookies run on this site.</p>
+
+      <h2>Your rights</h2>
       <p>
-        We use only essential cookies and anonymous analytics. No advertising trackers run on this site.
+        You can request access, correction, or deletion of any information we hold about you by emailing <a href="mailto:hello@oystercare.org.au">hello@oystercare.org.au</a>. Australian Privacy Principles apply.
       </p>
 
       <h2>Changes</h2>
-      <p>We'll update this policy as the product evolves. Material changes will be announced on the homepage.</p>
+      <p>We'll update this policy as the organisation evolves.</p>
     </article>
   );
 }
